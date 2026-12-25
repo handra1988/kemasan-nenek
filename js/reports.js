@@ -27,9 +27,34 @@
     let detailRows = '';
     if (period === 'daily') {
       detailRows = filtered.map(sale => `
-        <tr><td>${sale.createdAt.slice(11, 16)}</td><td>${KNApp.rupiah(sale.total)}</td><td>${KNApp.rupiah(sale.totalCost)}</td><td>${KNApp.rupiah(sale.total - sale.totalCost)}</td></tr>
+        <tr>
+          <td>${sale.createdAt.slice(11, 16)}</td>
+          <td>${KNApp.rupiah(sale.total)}</td>
+          <td>${KNApp.rupiah(sale.totalCost)}</td>
+          <td>${KNApp.rupiah(sale.total - sale.totalCost)}</td>
+          <td>
+            <details class="report-sale-detail">
+              <summary>Lihat</summary>
+              <div class="report-sale-detail-content">
+                ${sale.items.map(item => `
+                  <div class="report-sale-item">
+                    <div>
+                      <strong>${KNProducts.escapeHtml(item.name)}</strong>
+                      <div class="muted">${item.qty} × ${KNApp.rupiah(item.sellPrice)}</div>
+                    </div>
+                    <strong>${KNApp.rupiah(item.qty * item.sellPrice)}</strong>
+                  </div>
+                `).join('')}
+                <div class="report-sale-total report-sale-summary"><span>HPP</span><strong>${KNApp.rupiah(sale.totalCost)}</strong></div>
+                <div class="report-sale-total"><span>Laba kotor</span><strong>${KNApp.rupiah(sale.total - sale.totalCost)}</strong></div>
+                <div class="report-sale-total"><span>Uang diterima</span><strong>${KNApp.rupiah(sale.paid)}</strong></div>
+                <div class="report-sale-total"><span>Kembalian</span><strong>${KNApp.rupiah(sale.change)}</strong></div>
+              </div>
+            </details>
+          </td>
+        </tr>
       `).join('');
-      detailRows = detailRows ? detailRows : '<tr><td colspan="4" class="muted">Tidak ada transaksi.</td></tr>';
+      detailRows = detailRows ? detailRows : '<tr><td colspan="5" class="muted">Tidak ada transaksi.</td></tr>';
     } else {
       const grouped = {};
       filtered.forEach(sale => {
@@ -55,7 +80,7 @@
       <div class="card">
         <h3>Rincian ${period === 'daily' ? 'Harian' : period === 'monthly' ? 'per Hari' : 'per Bulan'}</h3>
         <table class="report-table">
-          <thead><tr>${dailyHeader ? '<th>Waktu</th><th>Omzet</th><th>HPP</th><th>Laba</th>' : '<th>Periode</th><th>Transaksi</th><th>Omzet</th><th>HPP</th><th>Laba</th>'}</tr></thead>
+          <thead><tr>${dailyHeader ? '<th>Waktu</th><th>Omzet</th><th>HPP</th><th>Laba</th><th>Detail</th>' : '<th>Periode</th><th>Transaksi</th><th>Omzet</th><th>HPP</th><th>Laba</th>'}</tr></thead>
           <tbody>${detailRows}</tbody>
         </table>
       </div>

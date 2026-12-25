@@ -47,7 +47,7 @@
   function updateTotals() {
     const paidInput = document.getElementById('paid-input');
     const paid = parseMoney(paidInput.value);
-    paidInput.value = paidInput.value ? `Rp${paid.toLocaleString('id-ID')}` : '';
+    paidInput.value = paidInput.value ? KNApp.rupiah(paid) : '';
     const totalValue = total();
     document.getElementById('cart-total').textContent = KNApp.rupiah(totalValue);
     document.getElementById('change-total').textContent = KNApp.rupiah(Math.max(0, paid - totalValue));
