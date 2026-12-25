@@ -4,8 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kemasan Nenek">
   <title>Kemasan Nenek</title>
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -45,6 +49,7 @@
   <div id="app-shell" hidden>
     <header>
       <h1>Kemasan Nenek</h1>
+      <button id="install-app-btn" class="install-button" type="button">Pasang aplikasi</button>
     </header>
     <main>
       <section id="products-view" class="view">
@@ -156,6 +161,13 @@
     <dialog id="sale-detail-dialog">
       <div id="sale-detail"></div>
       <button id="sale-detail-close" class="secondary full">Tutup</button>
+    </dialog>
+
+    <dialog id="install-help-dialog">
+      <h2 id="install-help-title">Pasang aplikasi</h2>
+      <p id="install-help-intro" class="muted"></p>
+      <ol id="install-help-steps"></ol>
+      <button id="install-help-close" type="button" class="primary full">Mengerti</button>
     </dialog>
 
     <div id="toast" role="status"></div>

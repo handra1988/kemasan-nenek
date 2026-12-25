@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kemasan-nenek-v4';
+const CACHE_NAME = 'kemasan-nenek-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,10 @@ const APP_SHELL = [
   './js/backup.js',
   './js/auth.js',
   './js/app.js',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
