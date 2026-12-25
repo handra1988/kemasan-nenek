@@ -10,12 +10,14 @@ Pemilik toko bisa mencatat penjualan dari HP dan melihat laporan harian, bulanan
 
 - Satu pengguna (pemilik atau penjaga toko) di satu HP Android.
 - Browser utama Chrome, dipasang ke layar utama sebagai PWA.
-- Tanpa login dan tanpa server.
+- Satu PIN lokal 6 digit, diminta setiap kali aplikasi dimuat ulang; PIN dapat diubah dari Profil.
+- Tanpa akun, pemulihan email, dan server; PIN yang terlupa tidak dapat dipulihkan.
 - Jumlah produk di bawah 100, termasuk varian ukuran.
 
 ## 3. Ruang lingkup versi 1
 
 Masuk:
+- Kunci aplikasi dengan PIN 6 digit dan ubah PIN dari Profil
 - Daftar produk (tambah, ubah, nonaktifkan)
 - Pencatatan transaksi penjualan
 - Riwayat dan pembatalan transaksi
@@ -109,7 +111,8 @@ icons/
 |---|---|
 | Data hilang karena data browser dihapus, HP rusak, atau hilang | Cadangan JSON disimpan di luar HP, misalnya Google Drive |
 | Kode terlihat publik di GitHub Pages | Tidak menaruh data atau rahasia di kode |
-| Orang lain memegang HP dan melihat HPP | Andalkan kunci layar; PIN bisa ditambahkan nanti |
+| Orang lain memegang HP dan melihat HPP | PIN mengunci tampilan aplikasi; tetap gunakan kunci layar karena PIN tidak mengenkripsi data browser |
+| PIN terlupa | Tidak ada pemulihan email; pengguna harus menyimpan PIN dengan aman |
 
 ## 9. Tahapan untuk Copilot
 

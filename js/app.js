@@ -45,5 +45,9 @@
     navigator.storage.persist().catch(() => {});
   }
 
-  showView('pos');
+  window.KNAuth.initialize(() => {
+    document.getElementById('auth-screen').hidden = true;
+    document.getElementById('app-shell').hidden = false;
+    showView('pos');
+  });
 })();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kemasan-nenek-v2';
+const CACHE_NAME = 'kemasan-nenek-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './js/history.js',
   './js/reports.js',
   './js/backup.js',
+  './js/auth.js',
   './js/app.js',
   './icons/icon.svg'
 ];

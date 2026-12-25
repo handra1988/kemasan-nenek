@@ -49,13 +49,15 @@
     return request(storeName, 'readwrite', store => store.delete(key));
   }
   async function clearAndImport(data) {
+    const authPin = await get('meta', 'authPin');
     const db = await open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(['products', 'sales', 'meta'], 'readwrite');
       ['products', 'sales', 'meta'].forEach(name => tx.objectStore(name).clear());
       (data.products || []).forEach(value => tx.objectStore('products').put(value));
       (data.sales || []).forEach(value => tx.objectStore('sales').put(value));
-      (data.meta || []).forEach(value => tx.objectStore('meta').put(value));
+      (data.meta || []).filter(value => value.key !== 'authPin').forEach(value => tx.objectStore('meta').put(value));
+      if (authPin) tx.objectStore('meta').put(authPin);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });

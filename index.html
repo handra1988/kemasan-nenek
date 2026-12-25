@@ -14,99 +14,145 @@
     <h1>Kemasan Nenek</h1>
   </header>
 
-  <main>
-    <section id="products-view" class="view">
-      <div class="section-heading">
-        <h2>Produk</h2>
-        <button id="add-product-btn" class="primary">Tambah Produk</button>
-      </div>
-      <div id="product-list" class="card-list"></div>
-    </section>
+  <section id="auth-screen" class="auth-screen" aria-live="polite" hidden>
+    <div id="pin-setup-card" class="card auth-card" hidden>
+      <h2>Buat PIN</h2>
+      <p class="muted">Buat PIN 6 digit untuk mengunci aplikasi ini.</p>
+      <form id="pin-setup-form">
+        <label for="pin-setup-input">PIN baru</label>
+        <input id="pin-setup-input" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" maxlength="6" required>
+        <label for="pin-setup-confirm">Ulangi PIN</label>
+        <input id="pin-setup-confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" maxlength="6" required>
+        <button type="submit" class="primary full">Simpan PIN dan masuk</button>
+      </form>
+    </div>
+    <div id="pin-login-card" class="card auth-card" hidden>
+      <h2>Masukkan PIN</h2>
+      <p class="muted">Masukkan PIN 6 digit untuk melanjutkan.</p>
+      <form id="pin-login-form">
+        <label for="pin-login-input">PIN</label>
+        <input id="pin-login-input" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{6}" maxlength="6" required>
+        <button type="submit" class="primary full">Masuk</button>
+      </form>
+    </div>
+    <p id="auth-message" class="auth-message" role="status"></p>
+  </section>
 
-    <section id="pos-view" class="view">
-      <h2>Kasir</h2>
-      <div class="grid pos-grid">
-        <div class="card">
-          <label for="product-search">Cari produk</label>
-          <input id="product-search" type="search" placeholder="Nama atau kategori">
-          <div id="pos-product-list" class="product-picker"></div>
+  <div id="app-shell" hidden>
+    <main>
+      <section id="products-view" class="view">
+        <div class="section-heading">
+          <h2>Produk</h2>
+          <button id="add-product-btn" class="primary">Tambah Produk</button>
         </div>
-        <div class="card">
-          <h3>Keranjang</h3>
-          <div id="cart-list"></div>
-          <div class="total-row"><span>Total</span><strong id="cart-total">Rp0</strong></div>
-          <label for="paid-input">Uang diterima</label>
-          <input id="paid-input" type="text" inputmode="numeric" placeholder="Rp0">
-          <div class="total-row"><span>Kembalian</span><strong id="change-total">Rp0</strong></div>
-          <button id="save-sale-btn" class="primary full">Simpan Transaksi</button>
+        <div id="product-list" class="card-list"></div>
+      </section>
+
+      <section id="pos-view" class="view">
+        <h2>Kasir</h2>
+        <div class="grid pos-grid">
+          <div class="card">
+            <label for="product-search">Cari produk</label>
+            <input id="product-search" type="search" placeholder="Nama atau kategori">
+            <div id="pos-product-list" class="product-picker"></div>
+          </div>
+          <div class="card">
+            <h3>Keranjang</h3>
+            <div id="cart-list"></div>
+            <div class="total-row"><span>Total</span><strong id="cart-total">Rp0</strong></div>
+            <label for="paid-input">Uang diterima</label>
+            <input id="paid-input" type="text" inputmode="numeric" placeholder="Rp0">
+            <div class="total-row"><span>Kembalian</span><strong id="change-total">Rp0</strong></div>
+            <button id="save-sale-btn" class="primary full">Simpan Transaksi</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="history-view" class="view">
-      <div class="section-heading">
-        <h2>Riwayat</h2>
-        <input id="history-date" type="date">
-      </div>
-      <div id="history-list" class="card-list"></div>
-    </section>
+      <section id="history-view" class="view">
+        <div class="section-heading">
+          <h2>Riwayat</h2>
+          <input id="history-date" type="date">
+        </div>
+        <div id="history-list" class="card-list"></div>
+      </section>
 
-    <section id="reports-view" class="view">
-      <div class="section-heading">
-        <h2>Laporan</h2>
-        <select id="report-period">
-          <option value="daily">Harian</option>
-          <option value="monthly">Bulanan</option>
-          <option value="yearly">Tahunan</option>
-        </select>
-      </div>
-      <input id="report-date" type="date">
-      <div id="report-content"></div>
-    </section>
+      <section id="reports-view" class="view">
+        <div class="section-heading">
+          <h2>Laporan</h2>
+          <select id="report-period">
+            <option value="daily">Harian</option>
+            <option value="monthly">Bulanan</option>
+            <option value="yearly">Tahunan</option>
+          </select>
+        </div>
+        <input id="report-date" type="date">
+        <div id="report-content"></div>
+      </section>
 
-    <section id="backup-view" class="view">
-      <h2>Cadangan</h2>
-      <div class="card backup-card">
-        <p id="backup-status"></p>
-        <button id="export-json-btn" class="primary">Ekspor Data JSON</button>
-        <button id="import-json-btn" class="secondary">Pulihkan Data JSON</button>
-        <input id="import-json-input" type="file" accept="application/json,.json" hidden>
-        <button id="export-csv-btn" class="secondary">Ekspor Laporan CSV</button>
-        <button id="update-app-btn" class="secondary">Perbarui aplikasi</button>
-      </div>
-    </section>
-  </main>
+      <section id="backup-view" class="view">
+        <h2>Cadangan</h2>
+        <div class="card backup-card">
+          <p id="backup-status"></p>
+          <button id="export-json-btn" class="primary">Ekspor Data JSON</button>
+          <button id="import-json-btn" class="secondary">Pulihkan Data JSON</button>
+          <input id="import-json-input" type="file" accept="application/json,.json" hidden>
+          <button id="export-csv-btn" class="secondary">Ekspor Laporan CSV</button>
+          <button id="update-app-btn" class="secondary">Perbarui aplikasi</button>
+        </div>
+      </section>
 
-  <nav>
-    <button data-view="products" class="nav-btn"><span>Produk</span></button>
-    <button data-view="pos" class="nav-btn active"><span>Kasir</span></button>
-    <button data-view="history" class="nav-btn"><span>Riwayat</span></button>
-    <button data-view="reports" class="nav-btn"><span>Laporan</span></button>
-    <button data-view="backup" class="nav-btn"><span>Cadangan</span></button>
-  </nav>
+      <section id="profile-view" class="view">
+        <h2>Profil</h2>
+        <div class="card">
+          <h3>Ubah PIN</h3>
+          <form id="pin-change-form">
+            <label for="pin-current-input">PIN saat ini</label>
+            <input id="pin-current-input" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{6}" maxlength="6" required>
+            <label for="pin-new-input">PIN baru</label>
+            <input id="pin-new-input" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" maxlength="6" required>
+            <label for="pin-new-confirm">Ulangi PIN baru</label>
+            <input id="pin-new-confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{6}" maxlength="6" required>
+            <button type="submit" class="primary full">Simpan PIN baru</button>
+          </form>
+          <p id="profile-pin-message" class="muted" role="status"></p>
+          <p class="muted">PIN hanya mengunci tampilan aplikasi di browser ini dan tidak mengenkripsi data perangkat. PIN yang terlupa tidak dapat dipulihkan lewat email.</p>
+          <button id="lock-app-btn" type="button" class="secondary full">Kunci aplikasi</button>
+        </div>
+      </section>
+    </main>
 
-  <dialog id="product-dialog">
-    <form id="product-form" method="dialog">
-      <h2 id="product-dialog-title">Tambah Produk</h2>
-      <input id="product-id" type="hidden">
-      <label>Nama<input id="product-name" required></label>
-      <label>Kategori<input id="product-category"></label>
-      <label>Satuan<input id="product-unit" value="pcs" required></label>
-      <label>Harga jual (Rp)<input id="product-sell-price" type="number" min="0" step="1" required></label>
-      <label>Harga pokok (HPP, Rp)<input id="product-cost-price" type="number" min="0" step="1" required></label>
-      <div class="dialog-actions">
-        <button type="button" id="product-cancel" class="secondary">Batal</button>
-        <button type="submit" class="primary">Simpan</button>
-      </div>
-    </form>
-  </dialog>
+    <nav>
+      <button data-view="products" class="nav-btn"><span>Produk</span></button>
+      <button data-view="pos" class="nav-btn active"><span>Kasir</span></button>
+      <button data-view="history" class="nav-btn"><span>Riwayat</span></button>
+      <button data-view="reports" class="nav-btn"><span>Laporan</span></button>
+      <button data-view="backup" class="nav-btn"><span>Cadangan</span></button>
+      <button data-view="profile" class="nav-btn"><span>Profil</span></button>
+    </nav>
 
-  <dialog id="sale-detail-dialog">
-    <div id="sale-detail"></div>
-    <button id="sale-detail-close" class="secondary full">Tutup</button>
-  </dialog>
+    <dialog id="product-dialog">
+      <form id="product-form" method="dialog">
+        <h2 id="product-dialog-title">Tambah Produk</h2>
+        <input id="product-id" type="hidden">
+        <label>Nama<input id="product-name" required></label>
+        <label>Kategori<input id="product-category"></label>
+        <label>Satuan<input id="product-unit" value="pcs" required></label>
+        <label>Harga jual (Rp)<input id="product-sell-price" type="number" min="0" step="1" required></label>
+        <label>Harga pokok (HPP, Rp)<input id="product-cost-price" type="number" min="0" step="1" required></label>
+        <div class="dialog-actions">
+          <button type="button" id="product-cancel" class="secondary">Batal</button>
+          <button type="submit" class="primary">Simpan</button>
+        </div>
+      </form>
+    </dialog>
 
-  <div id="toast" role="status"></div>
+    <dialog id="sale-detail-dialog">
+      <div id="sale-detail"></div>
+      <button id="sale-detail-close" class="secondary full">Tutup</button>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+  </div>
 
   <script src="./js/db.js"></script>
   <script src="./js/products.js"></script>
@@ -114,6 +160,7 @@
   <script src="./js/history.js"></script>
   <script src="./js/reports.js"></script>
   <script src="./js/backup.js"></script>
+  <script src="./js/auth.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

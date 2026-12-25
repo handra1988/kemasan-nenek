@@ -28,7 +28,7 @@
       exportedAt: new Date().toISOString(),
       products: await KNDb.getAll('products'),
       sales: await KNDb.getAll('sales'),
-      meta: await KNDb.getAll('meta')
+      meta: (await KNDb.getAll('meta')).filter(item => item.key !== 'authPin')
     };
     download(`kemasan-nenek-${KNApp.localDate()}.json`, JSON.stringify(data, null, 2), 'application/json');
     await KNDb.put('meta', { key: 'backup', lastBackupAt: new Date().toISOString() });

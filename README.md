@@ -16,7 +16,9 @@ Buka `http://localhost:4173`.
 - Kasir dan pencatatan penjualan
 - Riwayat, rincian, dan pembatalan transaksi hari yang sama
 - Laporan harian, bulanan, tahunan
+- Kunci PIN 6 digit, ubah PIN melalui Profil
 - Ekspor/pemulihan JSON dan ekspor laporan CSV
 - Penyimpanan IndexedDB dan dukungan offline PWA
 
 Data hanya tersimpan di browser perangkat. Cadangan JSON disarankan disimpan di Google Drive atau penyimpanan eksternal.
+PIN mengunci tampilan aplikasi, bukan mengenkripsi data. Tidak tersedia pemulihan PIN melalui email.

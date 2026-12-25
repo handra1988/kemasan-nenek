@@ -1,4 +1,11 @@
 (() => {
+  const jakartaTime = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  });
+
   function activeSales(sales) {
     return sales.filter(sale => sale.status === 'active');
   }
@@ -28,14 +35,19 @@
     if (period === 'daily') {
       detailRows = filtered.map(sale => `
         <tr>
-          <td>${sale.createdAt.slice(11, 16)}</td>
+          <td>${jakartaTime.format(new Date(sale.createdAt))}</td>
           <td>${KNApp.rupiah(sale.total)}</td>
           <td>${KNApp.rupiah(sale.totalCost)}</td>
           <td>${KNApp.rupiah(sale.total - sale.totalCost)}</td>
           <td>
-            <details class="report-sale-detail">
-              <summary>Lihat</summary>
-              <div class="report-sale-detail-content">
+            <button type="button" class="secondary report-sale-toggle" aria-expanded="false">Lihat</button>
+          </td>
+        </tr>
+        <tr class="report-sale-details-row" hidden>
+          <td colspan="5">
+            <div class="report-sale-details">
+              <div class="report-sale-items">
+                <h4>Rincian barang</h4>
                 ${sale.items.map(item => `
                   <div class="report-sale-item">
                     <div>
@@ -45,12 +57,15 @@
                     <strong>${KNApp.rupiah(item.qty * item.sellPrice)}</strong>
                   </div>
                 `).join('')}
-                <div class="report-sale-total report-sale-summary"><span>HPP</span><strong>${KNApp.rupiah(sale.totalCost)}</strong></div>
+              </div>
+              <div class="report-sale-totals">
+                <h4>Ringkasan pembayaran</h4>
+                <div class="report-sale-total"><span>HPP</span><strong>${KNApp.rupiah(sale.totalCost)}</strong></div>
                 <div class="report-sale-total"><span>Laba kotor</span><strong>${KNApp.rupiah(sale.total - sale.totalCost)}</strong></div>
                 <div class="report-sale-total"><span>Uang diterima</span><strong>${KNApp.rupiah(sale.paid)}</strong></div>
                 <div class="report-sale-total"><span>Kembalian</span><strong>${KNApp.rupiah(sale.change)}</strong></div>
               </div>
-            </details>
+            </div>
           </td>
         </tr>
       `).join('');
@@ -93,5 +108,15 @@
 
   document.getElementById('report-period').addEventListener('change', render);
   document.getElementById('report-date').addEventListener('change', render);
+  document.getElementById('report-content').addEventListener('click', event => {
+    const button = event.target.closest('.report-sale-toggle');
+    if (!button) return;
+    const detailsRow = button.closest('tr').nextElementSibling;
+    if (!detailsRow?.classList.contains('report-sale-details-row')) return;
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    detailsRow.hidden = expanded;
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.textContent = expanded ? 'Lihat' : 'Tutup';
+  });
   window.KNReports = { render, activeSales };
 })();
