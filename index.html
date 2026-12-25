@@ -10,11 +10,15 @@
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <header>
-    <h1>Kemasan Nenek</h1>
-  </header>
-
   <section id="auth-screen" class="auth-screen" aria-live="polite" hidden>
+    <div class="auth-brand">
+      <div class="auth-logo">
+        <img src="./assets/login-portrait.jpeg" alt="Potret pemilik Kemasan Nenek">
+      </div>
+      <p class="auth-brand-kicker">TOKO KELUARGA</p>
+      <h1>Kemasan Nenek</h1>
+      <p class="auth-brand-tagline">Melayani dengan sepenuh hati</p>
+    </div>
     <div id="pin-setup-card" class="card auth-card" hidden>
       <h2>Buat PIN</h2>
       <p class="muted">Buat PIN 6 digit untuk mengunci aplikasi ini.</p>
@@ -39,6 +43,9 @@
   </section>
 
   <div id="app-shell" hidden>
+    <header>
+      <h1>Kemasan Nenek</h1>
+    </header>
     <main>
       <section id="products-view" class="view">
         <div class="section-heading">

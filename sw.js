@@ -1,9 +1,10 @@
-const CACHE_NAME = 'kemasan-nenek-v3';
+const CACHE_NAME = 'kemasan-nenek-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
+  './assets/login-portrait.jpeg',
   './js/db.js',
   './js/products.js',
   './js/pos.js',
